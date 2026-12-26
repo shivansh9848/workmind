@@ -1,0 +1,6 @@
+{"name":"open bug","resolved":false,"scope":"full","expected":"BLOCKED"}
+{"name":"limited rollout","resolved":true,"scope":"pilot","expected":"BLOCKED"}
+{"name":"no email","resolved":true,"scope":null,"expected":"UNKNOWN"}
+{"name":"wrong approver","resolved":true,"scope":"full","sender":"guest","expected":"UNKNOWN"}
+{"name":"different change","resolved":true,"scope":"full","change":"CR-92","expected":"UNKNOWN"}
+{"name":"full release","resolved":true,"scope":"full","expected":"READY"}
