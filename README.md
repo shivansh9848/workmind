@@ -10,7 +10,18 @@
 
 A release checklist tells you what needs to happen. An issue tracker tells you what’s done. An email tells you what was approved. WorkMind is designed to connect those records and give a team one answer they can check against the originals.
 
-**Project stage** — System design and repository scaffolding. The walkthrough uses fictional data. The application and benchmarks are planned.
+**Runnable offline demo** — Replay three release checks with fictional data and deterministic rules. Live connectors, LLM orchestration and benchmarks are planned.
+
+### Run the demo
+
+Use Python 3.11 or newer from the repository root. No dependencies or API keys are required.
+
+```sh
+cd src
+python -m workmind.main
+```
+
+The first two checks block the launch. Closing the ticket clears one requirement, but only the final approval clears both.
 
 ## A release decision in three hops
 
@@ -33,6 +44,8 @@ The approval email never mentions Atlas. It references a change request whose ID
 The key retrieval decision is **when to search again**. Searching all three apps in parallel for “Atlas” could miss the approval. Each result supplies the search key for the next step.
 
 ## Architecture
+
+The diagram shows the target design. The demo implements the evidence lookup, in-memory revision history, release checks and report generation.
 
 One stateful LangGraph agent coordinates retrieval and verification. A direct ticket lookup can skip decomposition. A question spanning several sources gets a plan with explicit dependencies.
 
@@ -101,8 +114,8 @@ The first benchmark will replay synthetic workplace scenarios against fixed snap
 
 Use exact checks for identifiers, dates and issue states. For open-ended answers, compare model-based grading with human review. Track latency and cost alongside answer quality.
 
-## First milestone
+## Regression coverage
 
-Replay the Atlas scenario end to end with local fixtures, then repeat it after the ticket changes. The test should fail if the agent misses the approval email, repeats the old owner or treats pilot approval as permission for a full launch.
+The [release tests](tests/integration/test_agent.py) check both launch requirements and missing evidence. [Unit tests](tests/unit/) cover conflicting approvals, sender identity and stale ticket updates.
 
 [Agent](src/workmind/agent/) · [Connectors](src/workmind/mcp/) · [Retrieval](src/workmind/retrieval/) · [Memory](src/workmind/memory/) · [Guardrails](src/workmind/guardrails/) · [Evaluations](evals/) · [Tests](tests/)
